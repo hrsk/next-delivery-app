@@ -1,0 +1,18 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "ignoreFiles": [
+    ".next/**",
+    "node_modules/**",
+    "out/**",
+    "build/**",
+    "public/**"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.module.scss"],
+      "rules": {
+        "selector-class-pattern": "^[a-z][a-zA-Z0-9]*$"
+      }
+    }
+  ]
+}

@@ -41,7 +41,12 @@ export function Header({ isAuthenticated = true }: HeaderProps) {
               className={styles.iconButton}
               aria-label="Профиль"
             >
-              <Image src="/icons/header/user.svg" alt="" width={20} height={20} />
+              <Image
+                src="/icons/header/user.svg"
+                alt=""
+                width={20}
+                height={20}
+              />
             </Button>
           </div>
         )}

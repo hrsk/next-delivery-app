@@ -3,7 +3,7 @@
   margin-inline: auto;
   padding-block: 64px;
 
-  @media (max-width: 600px) {
+  @media (width <= 600px) {
     width: calc(100% - 32px);
     padding-block: 24px;
   }

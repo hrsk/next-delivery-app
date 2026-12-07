@@ -48,7 +48,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (width <= 480px) {
   .header {
     gap: 8px;
   }
@@ -63,7 +63,7 @@
   }
 }
 
-@media (max-width: 360px) {
+@media (width <= 360px) {
   .actions .logout {
     width: 40px;
     padding: 0;

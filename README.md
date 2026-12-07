@@ -20,6 +20,50 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Code quality
+
+ESLint checks Next.js, React, TypeScript, and Unicorn rules. Unicorn 64 is used
+with ESLint 9. React names such as `ButtonProps` and `ref` are allowed, as are
+PascalCase component filenames and `null` values used by React.
+
+Prettier formats TypeScript, TSX, SCSS, JSON, and documentation.
+`eslint-config-prettier` disables lint rules that conflict with formatting.
+Stylelint checks CSS and SCSS using `stylelint-config-standard-scss`, with
+camelCase class names allowed in SCSS modules.
+
+```bash
+npm run lint          # Check code; warnings also fail the command
+npm run lint:js       # Check JavaScript and TypeScript
+npm run lint:styles   # Check CSS and SCSS
+npm run lint:fix      # Apply available ESLint fixes
+npm run format       # Format files
+npm run format:check # Check formatting without modifying files
+```
+
+### Git pre-commit hook
+
+The repository includes a native Git hook in `.githooks/pre-commit`.
+Enable it once after cloning:
+
+```bash
+npm run hooks:install
+```
+
+This sets the repository-local `core.hooksPath` to `.githooks`.
+Before each commit, Git runs `npm run lint`. Errors or warnings cancel the commit.
+The hook checks the entire working tree and does not modify or stage files.
+Node.js and npm must be available in the environment where Git runs.
+
+### Application libraries
+
+Zod, React Hook Form, and `@hookform/resolvers` are installed for form validation.
+Zustand is available for shared client state. These libraries are not yet wired
+into application features.
+
+Playwright (`@playwright/test`) is installed as a development dependency.
+No Playwright tests or browser binaries are added by this setup. When needed,
+install browsers with `npx playwright install` before running browser tests.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

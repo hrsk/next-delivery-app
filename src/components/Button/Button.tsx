@@ -5,7 +5,8 @@ import clsx from "clsx";
 import type { ComponentProps, ReactNode } from "react";
 import styles from "./Button.module.scss";
 
-export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "link";
+export type ButtonVariant =
+  "primary" | "secondary" | "outline" | "ghost" | "link";
 export type ButtonSize = "large" | "regular" | "small";
 
 type SharedProps = {
@@ -52,23 +53,37 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = clsx(
-    styles.button, styles[variant], styles[size],
-    fullWidth && styles.fullWidth, className,
+    styles.button,
+    styles[variant],
+    styles[size],
+    fullWidth && styles.fullWidth,
+    className,
   );
   const content = (
     <>
       {leftIcon && (
-        <span className={styles.icon} aria-hidden="true">{leftIcon}</span>
+        <span className={styles.icon} aria-hidden="true">
+          {leftIcon}
+        </span>
       )}
       <span className={styles.label}>{children}</span>
       {rightIcon && (
-        <span className={styles.icon} aria-hidden="true">{rightIcon}</span>
+        <span className={styles.icon} aria-hidden="true">
+          {rightIcon}
+        </span>
       )}
     </>
   );
 
   if (props.as === "link") {
-    const { as: element, href, prefetch, replace, scroll, ...linkProps } = props;
+    const {
+      as: element,
+      href,
+      prefetch,
+      replace,
+      scroll,
+      ...linkProps
+    } = props;
 
     if (disabled) {
       // No href: context menus and modifier clicks must not navigate either.

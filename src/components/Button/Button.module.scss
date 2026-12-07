@@ -47,6 +47,7 @@
 .primary {
   background: var(--color-primary);
   color: var(--color-primary-foreground);
+
   --disabled-opacity: 0.2;
 
   &:is(:hover, :active):not(:disabled, [aria-disabled="true"]) {
@@ -57,6 +58,7 @@
 .secondary {
   background: var(--color-secondary);
   color: var(--color-foreground);
+
   --disabled-opacity: 0.7;
 
   &:is(:hover, :active):not(:disabled, [aria-disabled="true"]) {
@@ -68,6 +70,7 @@
   border: 1px solid var(--color-ring);
   background: var(--color-secondary);
   color: var(--color-foreground);
+
   --disabled-opacity: 0.2;
 
   &:is(:hover, :active):not(:disabled, [aria-disabled="true"]) {
@@ -84,6 +87,7 @@
 .link {
   background: transparent;
   color: var(--color-foreground);
+
   --disabled-opacity: 0.4;
 }
 
