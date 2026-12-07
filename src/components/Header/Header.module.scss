@@ -1,0 +1,75 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 11px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-background);
+  box-shadow: var(--shadow-header);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 4px;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 800;
+  line-height: 24px;
+}
+
+.actions,
+.navigation {
+  display: flex;
+  align-items: center;
+}
+
+.actions {
+  gap: 24px;
+}
+
+.navigation {
+  gap: 16px;
+}
+
+.navigation .iconButton {
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+
+  > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    gap: 8px;
+  }
+
+  .actions,
+  .navigation {
+    gap: 8px;
+  }
+
+  .actions .logout {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .actions .logout {
+    width: 40px;
+    padding: 0;
+  }
+
+  .logout > span:first-child {
+    display: none;
+  }
+}

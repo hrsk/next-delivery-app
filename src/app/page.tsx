@@ -1,7 +1,10 @@
+import { Header } from "@/components/Header/Header";
+import styles from "./page.module.scss";
+
 export default function Home() {
   return (
-    <div>
-      <main>HOME</main>
+    <div className={styles.page}>
+      <Header />
     </div>
   );
 }
