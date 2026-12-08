@@ -107,7 +107,7 @@ export function ParcelSizeSelect({
           role="dialog"
           aria-labelledby="parcel-size-label"
         >
-          <div className={styles.scrollContent}>
+          <div className={styles.scrollContent} data-testid="parcel-size-scroll">
             <div
               className={styles.tabs}
               role="tablist"

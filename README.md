@@ -60,9 +60,28 @@ Zod, React Hook Form, and `@hookform/resolvers` are installed for form validatio
 The delivery calculation and parcel tracking forms use these validation libraries.
 Zustand is available for shared client state.
 
-Playwright (`@playwright/test`) is installed as a development dependency.
-No Playwright tests or browser binaries are added by this setup. When needed,
-install browsers with `npx playwright install` before running browser tests.
+### End-to-end tests
+
+Playwright covers the parcel size dropdown at widths of 1440, 768, and 320 px:
+presets, exact dimensions and weight, validation, keyboard navigation, closing,
+and scrolling within the panel.
+
+Install the matching Chromium browser once, then run the tests:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+To use an existing Google Chrome installation instead:
+
+```bash
+PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
+```
+
+`npm run test:e2e:ui` opens the interactive runner. Playwright builds the app and
+starts a production server on port 3100 automatically; keep that port free.
+Failure screenshots and traces are saved in `test-results/` and ignored by Git.
 
 ### Typography
 
