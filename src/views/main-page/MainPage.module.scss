@@ -1,3 +1,5 @@
+@use "@/shared/styles/typography";
+
 .page {
   width: min(var(--content-width), calc(100% - 48px));
   margin-inline: auto;
@@ -57,22 +59,14 @@
     margin: 0 0 12px;
     color: var(--color-primary-foreground);
 
-    font-family: var(--font-nunito), sans-serif;
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 40px;
-    letter-spacing: normal;
+    @include typography.title-lg;
   }
 
   p {
     margin: 0;
     color: rgb(255 255 255 / 80%);
 
-    font-family: var(--font-nunito), sans-serif;
-    font-size: 24px;
-    font-weight: 500;
-    line-height: 32px;
-    letter-spacing: 0.12px;
+    @include typography.body-lg;
   }
 }
 
@@ -108,10 +102,6 @@
   }
 
   .bannerText h2 {
-    font-family: var(--font-nunito), sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 36px;
-    letter-spacing: normal;
+    @include typography.title-lg-mobile;
   }
 }

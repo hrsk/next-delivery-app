@@ -1,3 +1,5 @@
+@use "@/shared/styles/typography";
+
 .card {
   min-width: 0;
   min-height: 172px;
@@ -8,11 +10,7 @@
   h2 {
     margin: 0 0 24px;
 
-    font-family: var(--font-nunito), sans-serif;
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 32px;
-    letter-spacing: 0.12px;
+    @include typography.title-md;
   }
 }
 
@@ -32,11 +30,7 @@
     box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
     color: var(--color-foreground);
 
-    font-family: var(--font-nunito), sans-serif;
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 24px;
-    letter-spacing: 0.12px;
+    @include typography.input;
 
     &::placeholder {
       color: var(--color-input);
@@ -47,17 +41,16 @@
 
 .submit {
   width: 120px;
-  font-weight: 700;
+  font-weight: typography.$font-weight-bold;
 }
 
 .message {
   margin: 8px 0 0;
 
-  font-family: var(--font-nunito), sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 22px;
-  letter-spacing: normal;
+  @include typography.caption(
+    $weight: typography.$font-weight-regular,
+    $letter-spacing: normal
+  );
 
   &:empty {
     display: none;

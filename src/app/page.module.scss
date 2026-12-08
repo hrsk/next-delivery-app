@@ -1,3 +1,5 @@
+@use "@/shared/styles/typography";
+
 .page {
   width: min(var(--content-width), calc(100% - 48px));
   margin-inline: auto;
@@ -17,8 +19,8 @@
 
   h1 {
     margin: 0;
-    font-size: 24px;
-    line-height: 32px;
+
+    @include typography.title-md($letter-spacing: normal);
   }
 
   p {

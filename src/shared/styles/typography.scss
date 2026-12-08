@@ -1,0 +1,135 @@
+// Nunito is loaded by next/font in the root layout.
+$font-family-base: var(--font-nunito), sans-serif;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+$font-weight-extra-bold: 800;
+
+// Values verified in the Delivery screens and shared components.
+$font-size-caption: 14px;
+$font-size-body-sm: 16px;
+$font-size-body-md: 18px;
+$font-size-body-lg: 24px;
+$font-size-title-md: 24px;
+$font-size-title-lg: 32px;
+$line-height-button: 21px;
+$line-height-caption: 22px;
+$line-height-body-sm: 24px;
+$line-height-body-md: 26px;
+$line-height-body-lg: 32px;
+$line-height-title-md: 32px;
+$line-height-title-lg: 40px;
+$line-height-input: 24px;
+$letter-spacing-caption: 0.07px;
+$letter-spacing-body-sm: 0.08px;
+$letter-spacing-body-md: 0.09px;
+$letter-spacing-body-lg: 0.12px;
+$letter-spacing-title-md: 0.12px;
+
+// Responsive adjustments used by the app; these are not Figma text styles.
+$font-size-title-sm-mobile: 20px;
+$line-height-title-sm-mobile: 28px;
+$font-size-title-lg-mobile: 28px;
+$line-height-title-lg-mobile: 36px;
+
+@mixin text($size, $line-height, $weight, $letter-spacing: normal) {
+  font-family: $font-family-base;
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+  letter-spacing: $letter-spacing;
+}
+
+@mixin title-md($letter-spacing: $letter-spacing-title-md) {
+  @include text(
+    $font-size-title-md,
+    $line-height-title-md,
+    $font-weight-bold,
+    $letter-spacing
+  );
+}
+
+@mixin title-lg {
+  @include text($font-size-title-lg, $line-height-title-lg, $font-weight-bold);
+}
+
+@mixin body-lg($weight: $font-weight-medium) {
+  @include text(
+    $font-size-body-lg,
+    $line-height-body-lg,
+    $weight,
+    $letter-spacing-body-lg
+  );
+}
+
+@mixin body-md($weight: $font-weight-medium) {
+  @include text(
+    $font-size-body-md,
+    $line-height-body-md,
+    $weight,
+    $letter-spacing-body-md
+  );
+}
+
+@mixin body-sm($weight: $font-weight-regular, $letter-spacing: normal) {
+  @include text(
+    $font-size-body-sm,
+    $line-height-body-sm,
+    $weight,
+    $letter-spacing
+  );
+}
+
+@mixin link {
+  @include body-sm($font-weight-medium, $letter-spacing-body-sm);
+}
+
+@mixin caption(
+  $weight: $font-weight-medium,
+  $letter-spacing: $letter-spacing-caption
+) {
+  @include text(
+    $font-size-caption,
+    $line-height-caption,
+    $weight,
+    $letter-spacing
+  );
+}
+
+@mixin button {
+  @include text(
+    $font-size-caption,
+    $line-height-button,
+    $font-weight-medium,
+    $letter-spacing-caption
+  );
+}
+
+@mixin input(
+  $weight: $font-weight-regular,
+  $letter-spacing: $letter-spacing-body-lg
+) {
+  @include text(
+    $font-size-body-lg,
+    $line-height-input,
+    $weight,
+    $letter-spacing
+  );
+}
+
+@mixin title-sm-mobile {
+  @include text(
+    $font-size-title-sm-mobile,
+    $line-height-title-sm-mobile,
+    $font-weight-bold,
+    $letter-spacing-title-md
+  );
+}
+
+@mixin title-lg-mobile {
+  @include text(
+    $font-size-title-lg-mobile,
+    $line-height-title-lg-mobile,
+    $font-weight-bold
+  );
+}

@@ -64,6 +64,23 @@ Playwright (`@playwright/test`) is installed as a development dependency.
 No Playwright tests or browser binaries are added by this setup. When needed,
 install browsers with `npx playwright install` before running browser tests.
 
+### Typography
+
+Shared SCSS tokens and complete text styles live in
+`src/shared/styles/typography.scss`. Use a semantic mixin in SCSS modules:
+
+```scss
+@use "@/shared/styles/typography";
+
+.title {
+  @include typography.title-md;
+}
+```
+
+Mixins include `title-md`, `title-lg`, `body-lg`, `body-md`, `body-sm`, `link`,
+`caption`, `button`, and `input`. Weight and tracking overrides are available
+where components need them. Nunito remains loaded through `next/font/google`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

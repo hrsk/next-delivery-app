@@ -1,3 +1,5 @@
+@use "@/shared/styles/typography";
+
 .header {
   display: flex;
   align-items: center;
@@ -18,8 +20,8 @@
   gap: 4px;
   text-decoration: none;
   text-transform: uppercase;
-  font-weight: 800;
-  line-height: 24px;
+
+  @include typography.body-sm($weight: typography.$font-weight-extra-bold);
 }
 
 .actions,
