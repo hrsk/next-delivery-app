@@ -2,22 +2,21 @@
 
 import Image from "next/image";
 import clsx from "clsx";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { Button } from "@/shared/ui/button";
 import { ParcelSizeSelect } from "./ParcelSizeSelect";
-import { defaultParcel, parcelSchema } from "./parcel";
+import {
+  cities,
+  calculationSchema,
+  defaultCalculation,
+  getDeliveryStepHref,
+  useDeliveryDraft,
+} from "@/entities/delivery";
+import type { CalculationValues } from "@/entities/delivery";
 import styles from "./CalculateDelivery.module.scss";
 
-const cities = ["Москва", "Санкт-Петербург", "Новосибирск", "Томск"] as const;
-const schema = z.object({
-  origin: z.enum(cities, { error: "Выберите город отправки" }),
-  destination: z.enum(cities, { error: "Выберите город назначения" }),
-  parcel: parcelSchema,
-});
-type DeliveryValues = z.infer<typeof schema>;
 const cityFields = [
   {
     name: "origin",
@@ -32,20 +31,18 @@ const cityFields = [
 ] as const;
 
 export function CalculateDelivery() {
-  const [message, setMessage] = useState("");
+  const router = useRouter();
+  const { calculation, startCalculation, hydrated } = useDeliveryDraft();
   const {
     register,
     control,
     handleSubmit,
     setValue,
-    formState: { errors },
-  } = useForm<DeliveryValues>({
-    resolver: zodResolver(schema),
-    defaultValues: {
-      origin: "Москва",
-      destination: "Санкт-Петербург",
-      parcel: defaultParcel,
-    },
+    formState: { errors, isSubmitting },
+  } = useForm<CalculationValues>({
+    resolver: zodResolver(calculationSchema),
+    defaultValues: defaultCalculation,
+    values: calculation,
   });
 
   return (
@@ -53,11 +50,10 @@ export function CalculateDelivery() {
       className={styles.card}
       aria-labelledby="calculate-title"
       noValidate
-      onChange={() => setMessage("")}
-      onSubmit={handleSubmit(
-        () => setMessage("Расчёт доставки пока недоступен."),
-        () => setMessage(""),
-      )}
+      onSubmit={handleSubmit((values) => {
+        startCalculation(values);
+        router.push(getDeliveryStepHref("type"));
+      })}
     >
       <h1 id="calculate-title">Рассчитать доставку</h1>
       <div className={styles.fields}>
@@ -99,7 +95,6 @@ export function CalculateDelivery() {
                       shouldValidate: true,
                       shouldDirty: true,
                     });
-                    setMessage("");
                   }}
                 >
                   {city}
@@ -121,7 +116,6 @@ export function CalculateDelivery() {
               value={field.value}
               onChange={(value) => {
                 field.onChange(value);
-                setMessage("");
               }}
               onBlur={field.onBlur}
               inputRef={field.ref}
@@ -133,6 +127,7 @@ export function CalculateDelivery() {
       <Button
         type="submit"
         fullWidth
+        disabled={!hydrated || isSubmitting}
         rightIcon={
           <Image
             src="/icons/main-page/arrow-right.svg"
@@ -144,9 +139,6 @@ export function CalculateDelivery() {
       >
         Рассчитать
       </Button>
-      <p className={styles.status} role="status">
-        {message}
-      </p>
     </form>
   );
 }

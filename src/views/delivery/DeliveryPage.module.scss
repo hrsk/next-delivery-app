@@ -1,0 +1,66 @@
+@use "@/shared/styles/typography";
+
+.page {
+  width: min(var(--content-width), calc(100% - 48px));
+  margin-inline: auto;
+  padding-block: 64px;
+}
+
+.content {
+  width: min(100%, 702px);
+  margin-top: 48px;
+
+  h1 {
+    margin: 32px 0 24px;
+
+    @include typography.title-md;
+  }
+}
+
+.options {
+  margin-top: 24px;
+}
+
+.banner {
+  min-height: 148px;
+  margin-top: 8px;
+  overflow: hidden;
+  padding: 24px 32px;
+  border-radius: var(--radius-card);
+  background: var(--color-promotion);
+  color: var(--color-primary-foreground);
+
+  h2 {
+    margin: 0 0 12px;
+
+    @include typography.title-lg;
+  }
+
+  p {
+    margin: 0;
+    color: rgb(255 255 255 / 80%);
+
+    @include typography.body-lg;
+  }
+}
+
+@media (width <= 768px) {
+  .page {
+    width: calc(100% - 32px);
+    padding-block: 24px;
+  }
+
+  .content {
+    margin-top: 32px;
+  }
+}
+
+@media (width <= 480px) {
+  .banner {
+    padding: 24px 16px;
+
+    p {
+      @include typography.body-md;
+    }
+  }
+}

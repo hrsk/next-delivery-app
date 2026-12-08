@@ -1,0 +1,36 @@
+@use "@/shared/styles/typography";
+
+.breadcrumbs {
+  @include typography.body-sm($weight: typography.$font-weight-medium);
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+  }
+
+  li,
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  a {
+    color: var(--color-surface);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-foreground);
+      text-decoration: underline;
+    }
+  }
+}
+
+.separator {
+  opacity: 0.3;
+}

@@ -83,18 +83,13 @@
   }
 }
 
-.error,
-.status {
+.error {
   margin: 8px 0 0;
 
   @include typography.caption(
     $weight: typography.$font-weight-regular,
     $letter-spacing: normal
   );
-}
-
-.status:empty {
-  display: none;
 }
 
 @media (width <= 480px) {

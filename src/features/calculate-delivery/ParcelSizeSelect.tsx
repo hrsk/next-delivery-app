@@ -3,8 +3,8 @@
 import Image from "next/image";
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
-import { dimensionFields, parcelPresets } from "./parcel";
-import type { ParcelSelection } from "./parcel";
+import { dimensionFields, parcelPresets } from "@/entities/delivery";
+import type { ParcelSelection } from "@/entities/delivery";
 import styles from "./ParcelSizeSelect.module.scss";
 
 type ParcelSizeSelectProps = {
@@ -107,7 +107,10 @@ export function ParcelSizeSelect({
           role="dialog"
           aria-labelledby="parcel-size-label"
         >
-          <div className={styles.scrollContent} data-testid="parcel-size-scroll">
+          <div
+            className={styles.scrollContent}
+            data-testid="parcel-size-scroll"
+          >
             <div
               className={styles.tabs}
               role="tablist"

@@ -1,0 +1,102 @@
+@use "@/shared/styles/typography";
+
+.services {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+}
+
+.icon {
+  display: flex;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background: var(--color-secondary);
+}
+
+.details {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.label,
+.duration {
+  color: var(--color-surface);
+
+  @include typography.body-sm;
+}
+
+.price {
+  @include typography.text(
+    typography.$font-size-title-md,
+    typography.$line-height-title-md,
+    typography.$font-weight-regular
+  );
+}
+
+.duration {
+  margin-top: 12px;
+}
+
+.chevron {
+  align-self: center;
+  flex-shrink: 0;
+  opacity: 0.3;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width <= 480px) {
+  .card {
+    padding: 16px 12px;
+  }
+
+  .icon {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+}

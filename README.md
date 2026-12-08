@@ -62,9 +62,9 @@ Zustand is available for shared client state.
 
 ### End-to-end tests
 
-Playwright covers the parcel size dropdown at widths of 1440, 768, and 320 px:
-presets, exact dimensions and weight, validation, keyboard navigation, closing,
-and scrolling within the panel.
+Playwright covers the parcel size dropdown and first delivery step at widths of
+1440, 768, and 320 px: validation, keyboard navigation, scrolling, route guards,
+calculation transfer, and draft persistence across reloads.
 
 Install the matching Chromium browser once, then run the tests:
 
@@ -82,6 +82,26 @@ PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
 `npm run test:e2e:ui` opens the interactive runner. Playwright builds the app and
 starts a production server on port 3100 automatically; keep that port free.
 Failure screenshots and traces are saved in `test-results/` and ignored by Git.
+
+### Delivery flow
+
+The home calculation form opens `/delivery/type` after validation.
+The first step shows the two demonstration tariffs from the design; selecting a
+tariff stays on the page. Prices and delivery times are fixed sample values,
+not quotes from a server.
+
+A per-provider Zustand store persists the calculation and selected tariff in
+`sessionStorage` under `delivery-draft`. The draft survives reloads in the same
+tab. Changing the calculation clears the old tariff. Invalid stored drafts are
+ignored.
+
+The seven step identifiers are defined in `src/entities/delivery/model/steps.ts`.
+Only `type` is implemented: `/delivery` and the six later step routes redirect to
+`/delivery/type`; unknown step identifiers show 404. Breadcrumbs display the
+current step and links to previous steps when those become available.
+
+The promotional banner currently contains its text and background. The original
+parcel-stack illustration is still needed as a separate asset.
 
 ### Typography
 

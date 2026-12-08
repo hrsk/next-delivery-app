@@ -97,11 +97,7 @@ test("preserves dimensions and preset selection when switching modes", async ({
   await expect(sizeDialog(page)).not.toBeVisible();
   await expect(sizeTrigger(page)).toHaveText("42 × 36 × 5 см, 1,5 кг");
   // Enter confirms the dimensions without submitting the calculation form.
-  await expect(
-    page
-      .getByRole("form", { name: "Рассчитать доставку" })
-      .getByRole("status", { includeHidden: true }),
-  ).toBeEmpty();
+  await expect(page).toHaveURL("/");
 });
 
 test("rejects missing, zero, negative and nonnumeric dimensions, then accepts decimals", async ({
@@ -125,12 +121,10 @@ test("rejects missing, zero, negative and nonnumeric dimensions, then accepts de
   await page.getByLabel("Длина", { exact: true }).fill("42.5");
   await page.getByLabel("Вес", { exact: true }).press("Enter");
   await page.getByRole("button", { name: "Рассчитать", exact: true }).click();
+  await expect(page).toHaveURL("/delivery/type");
   await expect(
-    page.getByRole("form", { name: "Рассчитать доставку" }).getByRole("alert"),
-  ).toHaveCount(0);
-  await expect(
-    page.getByRole("form", { name: "Рассчитать доставку" }).getByRole("status"),
-  ).toHaveText("Расчёт доставки пока недоступен.");
+    page.getByRole("heading", { name: "Тип доставки", exact: true }),
+  ).toBeVisible();
 });
 
 test("validates weight as well as parcel dimensions", async ({ page }) => {
