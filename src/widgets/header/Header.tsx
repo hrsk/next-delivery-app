@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/Button";
+import { Button } from "@/shared/ui/button";
 import styles from "./Header.module.scss";
 
 type HeaderProps = {

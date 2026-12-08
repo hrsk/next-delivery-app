@@ -1,4 +1,4 @@
-import { Header } from "@/components/Header/Header";
+import { Header } from "@/widgets/header";
 import styles from "./page.module.scss";
 
 export default function Home() {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Header } from "@/components/Header/Header";
+import { Header } from "@/widgets/header";
 import styles from "./page.module.scss";
 
 export const metadata: Metadata = {
