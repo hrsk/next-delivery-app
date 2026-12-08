@@ -1,10 +1,5 @@
-import { Header } from "@/widgets/header";
-import styles from "./page.module.scss";
+import { MainPage } from "@/views/main-page";
 
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <Header />
-    </div>
-  );
+  return <MainPage />;
 }

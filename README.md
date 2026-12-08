@@ -57,8 +57,8 @@ Node.js and npm must be available in the environment where Git runs.
 ### Application libraries
 
 Zod, React Hook Form, and `@hookform/resolvers` are installed for form validation.
-Zustand is available for shared client state. These libraries are not yet wired
-into application features.
+The delivery calculation and parcel tracking forms use these validation libraries.
+Zustand is available for shared client state.
 
 Playwright (`@playwright/test`) is installed as a development dependency.
 No Playwright tests or browser binaries are added by this setup. When needed,

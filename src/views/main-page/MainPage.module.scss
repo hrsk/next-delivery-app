@@ -1,0 +1,117 @@
+.page {
+  width: min(var(--content-width), calc(100% - 48px));
+  margin-inline: auto;
+  padding-block: 64px;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.illustration {
+  position: relative;
+  height: 524px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.courier {
+  position: absolute;
+  top: -9.78%;
+  left: 50%;
+  width: 129.74%;
+  height: 141.84%;
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+.banner {
+  position: relative;
+  align-self: stretch;
+  min-height: 172px;
+  overflow: hidden;
+  padding: 32px;
+  border-radius: var(--radius-card);
+  background: var(--color-promotion);
+}
+
+.friend {
+  position: absolute;
+  top: -49px;
+  left: 292px;
+  width: 397.494px;
+  height: 230.184px;
+  object-fit: cover;
+  transform: rotate(23.29deg);
+}
+
+.bannerText {
+  position: relative;
+
+  h2 {
+    margin: 0 0 12px;
+    color: var(--color-primary-foreground);
+
+    font-family: var(--font-nunito), sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+    letter-spacing: normal;
+  }
+
+  p {
+    margin: 0;
+    color: rgb(255 255 255 / 80%);
+
+    font-family: var(--font-nunito), sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 32px;
+    letter-spacing: 0.12px;
+  }
+}
+
+@media (width <= 768px) {
+  .page {
+    width: calc(100% - 32px);
+    padding-block: 24px;
+  }
+
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .illustration {
+    height: auto;
+    aspect-ratio: 596 / 524;
+  }
+
+  .friend {
+    right: -95px;
+    left: auto;
+  }
+}
+
+@media (width <= 480px) {
+  .banner {
+    padding: 24px 16px;
+  }
+
+  .friend {
+    right: -210px;
+    opacity: 0.35;
+  }
+
+  .bannerText h2 {
+    font-family: var(--font-nunito), sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 36px;
+    letter-spacing: normal;
+  }
+}
