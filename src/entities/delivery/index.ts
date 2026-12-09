@@ -24,4 +24,9 @@ export type { ContactValues } from "./model/contact";
 export {
   DeliveryDraftProvider,
   useDeliveryDraft,
+  useDeliveryOrders,
 } from "./ui/DeliveryDraftProvider";
+export { addressSchema, formatAddress } from "./model/address";
+export type { AddressValues } from "./model/address";
+export { orderDetailsSchema } from "./model/orders";
+export type { OrderDetails, DeliveryOrder } from "./model/orders";

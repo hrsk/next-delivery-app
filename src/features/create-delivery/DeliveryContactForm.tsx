@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,7 +10,7 @@ import {
 } from "@/entities/delivery";
 import type { ContactValues } from "@/entities/delivery";
 import { Button } from "@/shared/ui/button";
-import styles from "./DeliveryContactForm.module.scss";
+import styles from "./DeliveryForm.module.scss";
 
 const fields = [
   {
@@ -45,7 +44,6 @@ export function DeliveryContactForm({
   const contact = step === "recipient" ? recipient : sender;
   const updateContact = step === "recipient" ? updateRecipient : updateSender;
   const router = useRouter();
-  const [saved, setSaved] = useState(false);
   const {
     register,
     getValues,
@@ -65,11 +63,9 @@ export function DeliveryContactForm({
       noValidate
       onSubmit={handleSubmit((values) => {
         updateContact(values);
-        if (step === "recipient") {
-          router.push(getDeliveryStepHref("sender"));
-        } else {
-          setSaved(true);
-        }
+        router.push(
+          getDeliveryStepHref(step === "recipient" ? "sender" : "pickup"),
+        );
       })}
     >
       <div className={styles.fields}>
@@ -89,7 +85,6 @@ export function DeliveryContactForm({
               {...register(name, {
                 onChange: () => {
                   updateContact(getValues());
-                  setSaved(false);
                 },
               })}
             />
@@ -117,11 +112,6 @@ export function DeliveryContactForm({
         </Button>
         <Button type="submit">Продолжить</Button>
       </div>
-      {saved && (
-        <p className={styles.status} role="status">
-          Данные отправителя сохранены. Шаг «Откуда забрать» пока недоступен.
-        </p>
-      )}
     </form>
   );
 }

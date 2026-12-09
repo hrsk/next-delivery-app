@@ -102,17 +102,34 @@ The sender screen uses the same contact fields and validation, with a separate
 draft and autocomplete section. It requires a selected tariff and valid recipient
 details. The summary shows both contacts as full name and phone number. Back and
 breadcrumbs return to the recipient without losing either contact. Continue saves
-the sender and explains that the pickup step is not implemented yet.
+the sender and opens the pickup address step.
 
-A per-provider Zustand store persists the calculation, selected tariff, recipient, and sender in
+A per-provider Zustand store persists the calculation, selected tariff, contacts, addresses, and payer in
 `sessionStorage` under `delivery-draft`. The draft survives reloads in the same
 tab. Changing the calculation clears the old tariff. Invalid stored drafts are
 ignored.
 
 The seven step identifiers are defined in `src/entities/delivery/model/steps.ts`.
-The `type`, `recipient`, and `sender` steps are implemented: `/delivery` and the four later
-step routes redirect to `/delivery/type`; unknown step identifiers show 404.
-Breadcrumbs display the current step and links to available previous steps.
+All seven steps are implemented. `/delivery` redirects to `/delivery/type`;
+unknown step identifiers show 404. Later steps redirect to the earliest missing
+required step. Breadcrumbs link to previous steps without discarding inputs.
+
+Pickup and destination cities come from the home calculation. Street and house
+are required; apartment and courier note are optional. Both tariffs support leaving
+the order at the door. The help button opens an accessible description that closes
+with Escape or its close button. The payer defaults to the recipient.
+
+Review shows the selected tariff price. Edit returns to the first step with all
+data intact. Submit creates a local order, saves it before clearing the draft,
+and opens `/delivery/success/[orderId]`. Order snapshots, generated numbers, status,
+and prices persist in `localStorage` under `delivery-orders`. Refreshing success
+does not create another order. History at `/history` shows actual local orders,
+newest first; Details opens `/history/[orderId]`. No example orders are inserted.
+Malformed saved history is ignored. A failed order write leaves the draft intact.
+
+This is a local demonstration: there are no order API calls, real payments, SMS
+messages, or automatic status updates. Only the created status is assigned by the
+flow; the history styles also support delivered and cancelled orders.
 
 The promotional banner currently contains its text and background. The original
 parcel-stack illustration is still needed as a separate asset.

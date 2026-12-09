@@ -1,19 +1,10 @@
 import type { Metadata } from "next";
-import { Header } from "@/widgets/header";
-import styles from "../page.module.scss";
+import { HistoryPage } from "@/views/history";
 
 export const metadata: Metadata = {
   title: "История отправлений — Delivery",
 };
 
-export default function HistoryPage() {
-  return (
-    <div className={styles.page}>
-      <Header />
-      <main className={styles.content}>
-        <h1>История отправлений</h1>
-        <p>Здесь будет отображаться история ваших отправлений.</p>
-      </main>
-    </div>
-  );
+export default function HistoryRoute() {
+  return <HistoryPage />;
 }

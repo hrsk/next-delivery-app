@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
-import {
-  deliverySteps,
-  getDeliveryStepHref,
-  isDeliveryStep,
-} from "@/entities/delivery";
-import { DeliveryPage, DeliveryContactPage } from "@/views/delivery";
+import { notFound } from "next/navigation";
+import { deliverySteps, isDeliveryStep } from "@/entities/delivery";
+import { DeliveryPage, DeliveryFlowPage } from "@/views/delivery";
 
 export const metadata: Metadata = { title: "Оформление доставки — Delivery" };
 
@@ -20,9 +16,5 @@ export default async function DeliveryRoute({
 }: PageProps<"/delivery/[step]">) {
   const { step } = await params;
   if (!isDeliveryStep(step)) notFound();
-  if (step === "recipient" || step === "sender")
-    return <DeliveryContactPage step={step} />;
-  // Later steps cannot be opened yet.
-  if (step !== "type") redirect(getDeliveryStepHref("type"));
-  return <DeliveryPage />;
+  return step === "type" ? <DeliveryPage /> : <DeliveryFlowPage step={step} />;
 }
