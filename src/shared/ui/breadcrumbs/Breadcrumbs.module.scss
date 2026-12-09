@@ -34,3 +34,24 @@
 .separator {
   opacity: 0.3;
 }
+
+.compact {
+  @include typography.caption($weight: typography.$font-weight-regular);
+
+  ol {
+    min-height: 36px;
+    padding-block: 7px;
+  }
+
+  a {
+    color: var(--color-input);
+  }
+
+  [aria-current="step"] {
+    font-weight: 600;
+  }
+
+  .separator {
+    opacity: 1;
+  }
+}

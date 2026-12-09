@@ -1,5 +1,9 @@
 @use "@/shared/styles/typography";
 
+.continueButton {
+  margin-top: 16px;
+}
+
 .services {
   display: grid;
   gap: 8px;

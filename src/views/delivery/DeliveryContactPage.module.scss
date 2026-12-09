@@ -1,0 +1,46 @@
+@use "@/shared/styles/typography";
+
+.page {
+  width: min(var(--content-width), calc(100% - 48px));
+  margin-inline: auto;
+  padding-block: 64px;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 702fr) minmax(0, 482fr);
+  align-items: start;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+
+  h1 {
+    margin: 0;
+
+    @include typography.title-md;
+  }
+}
+
+@media (width <= 1024px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (width <= 768px) {
+  .page {
+    width: calc(100% - 32px);
+    padding-block: 24px;
+  }
+
+  .body {
+    margin-top: 32px;
+  }
+}

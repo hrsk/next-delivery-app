@@ -90,15 +90,29 @@ The first step shows the two demonstration tariffs from the design; selecting a
 tariff stays on the page. Prices and delivery times are fixed sample values,
 not quotes from a server.
 
-A per-provider Zustand store persists the calculation and selected tariff in
+After selecting a tariff, Continue opens `/delivery/recipient`. This screen
+requires a selected tariff and redirects to the first step otherwise. It collects
+the recipient's last name, first name, optional middle name, and Russian phone
+number (+7 or 8 followed by ten digits). The order summary displays the selected
+tariff and valid recipient details. Back and breadcrumbs return to tariff selection.
+Recipient inputs are saved while typing, including incomplete values, and survive
+reloads. Continue validates the form and opens `/delivery/sender`.
+
+The sender screen uses the same contact fields and validation, with a separate
+draft and autocomplete section. It requires a selected tariff and valid recipient
+details. The summary shows both contacts as full name and phone number. Back and
+breadcrumbs return to the recipient without losing either contact. Continue saves
+the sender and explains that the pickup step is not implemented yet.
+
+A per-provider Zustand store persists the calculation, selected tariff, recipient, and sender in
 `sessionStorage` under `delivery-draft`. The draft survives reloads in the same
 tab. Changing the calculation clears the old tariff. Invalid stored drafts are
 ignored.
 
 The seven step identifiers are defined in `src/entities/delivery/model/steps.ts`.
-Only `type` is implemented: `/delivery` and the six later step routes redirect to
-`/delivery/type`; unknown step identifiers show 404. Breadcrumbs display the
-current step and links to previous steps when those become available.
+The `type`, `recipient`, and `sender` steps are implemented: `/delivery` and the four later
+step routes redirect to `/delivery/type`; unknown step identifiers show 404.
+Breadcrumbs display the current step and links to available previous steps.
 
 The promotional banner currently contains its text and background. The original
 parcel-stack illustration is still needed as a separate asset.

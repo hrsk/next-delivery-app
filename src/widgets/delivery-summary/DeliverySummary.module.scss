@@ -1,0 +1,41 @@
+@use "@/shared/styles/typography";
+
+.summary {
+  min-width: 0;
+  padding: 24px 40px;
+  border-radius: var(--radius-card);
+  background: var(--color-secondary);
+
+  h2 {
+    margin: 0 0 16px;
+
+    @include typography.title-md;
+  }
+
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+  }
+
+  dt {
+    margin-bottom: 2px;
+    color: var(--color-surface);
+
+    @include typography.caption;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+
+    @include typography.body-md($weight: typography.$font-weight-regular);
+  }
+}
+
+@media (width <= 480px) {
+  .summary {
+    padding: 24px;
+  }
+}

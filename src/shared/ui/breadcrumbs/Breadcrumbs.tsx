@@ -1,17 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
+import clsx from "clsx";
 import styles from "./Breadcrumbs.module.scss";
 
 type BreadcrumbItem = { label: string; href?: string; current?: boolean };
 
-export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+export function Breadcrumbs({
+  items,
+  compact = false,
+}: {
+  items: BreadcrumbItem[];
+  compact?: boolean;
+}) {
+  const iconPath = compact ? "/icons/delivery/recipient" : "/icons/delivery";
   return (
-    <nav aria-label="Хлебные крошки" className={styles.breadcrumbs}>
+    <nav
+      aria-label="Хлебные крошки"
+      className={clsx(styles.breadcrumbs, compact && styles.compact)}
+    >
       <ol>
         <li>
           <Link href="/" aria-label="Главная">
             <Image
-              src="/icons/delivery/house.svg"
+              src={`${iconPath}/house.svg`}
               alt=""
               width={16}
               height={16}
@@ -22,7 +33,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
           <li key={label}>
             <Image
               className={styles.separator}
-              src="/icons/delivery/chevron-right.svg"
+              src={`${iconPath}/chevron-right.svg`}
               alt=""
               width={16}
               height={16}

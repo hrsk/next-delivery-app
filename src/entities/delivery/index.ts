@@ -19,6 +19,8 @@ export {
 export type { DeliveryStep } from "./model/steps";
 export { deliveryServices } from "./model/services";
 export type { DeliveryService } from "./model/services";
+export { contactSchema } from "./model/contact";
+export type { ContactValues } from "./model/contact";
 export {
   DeliveryDraftProvider,
   useDeliveryDraft,
