@@ -1,0 +1,78 @@
+@use "@/shared/styles/typography";
+
+.status {
+  --status-pending: #d4d4d4;
+  --status-active: #ffce00;
+  --status-delivered: #16c65b;
+  --status-cancelled: #f53c42;
+}
+
+.label {
+  margin: 0 0 4px;
+  color: var(--color-input);
+
+  @include typography.caption($weight: typography.$font-weight-regular);
+}
+
+.value {
+  margin: 0;
+
+  @include typography.body-sm;
+}
+
+.progress {
+  display: flex;
+  width: min(100%, 328px);
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  --step-color: var(--status-pending);
+  --connector-color: var(--status-pending);
+
+  display: flex;
+  flex: 1;
+  align-items: center;
+
+  &:not(:last-child)::after {
+    flex: 1;
+    height: 2px;
+    margin-inline: 8px;
+    background: repeating-linear-gradient(
+      to right,
+      var(--connector-color) 0 8px,
+      transparent 8px 16px
+    );
+    content: "";
+  }
+
+  &:last-child {
+    flex: 0;
+  }
+}
+
+.circle {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--step-color);
+}
+
+.active {
+  --step-color: var(--status-active);
+  --connector-color: var(--status-active);
+}
+
+.delivered {
+  --step-color: var(--status-delivered);
+  --connector-color: var(--status-delivered);
+}
+
+.cancelled {
+  --step-color: var(--status-cancelled);
+}

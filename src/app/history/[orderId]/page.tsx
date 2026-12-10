@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { OrderResultPage } from "@/views/delivery";
+import { OrderDetailsPage } from "@/views/history";
 
-export const metadata: Metadata = { title: "Отправление — Delivery" };
+export const metadata: Metadata = { title: "Детали заказа — Delivery" };
 
 export default function HistoryOrderRoute({
   params,
@@ -18,5 +18,5 @@ async function OrderRoute({
   params,
 }: Pick<PageProps<"/history/[orderId]">, "params">) {
   const { orderId } = await params;
-  return <OrderResultPage orderId={orderId} />;
+  return <OrderDetailsPage orderId={orderId} />;
 }

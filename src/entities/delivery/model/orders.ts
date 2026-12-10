@@ -18,7 +18,13 @@ const orderSchema = orderDetailsSchema.extend({
   id: z.string().uuid(),
   number: z.string().regex(/^\d+$/),
   createdAt: z.string().datetime(),
-  status: z.enum(["created", "delivered", "cancelled"]),
+  status: z.enum([
+    "created",
+    "awaitingCourier",
+    "delivering",
+    "delivered",
+    "cancelled",
+  ]),
   amount: z.number().nonnegative(),
 });
 export type OrderDetails = z.infer<typeof orderDetailsSchema>;
@@ -28,11 +34,24 @@ type OrdersState = {
   orders: DeliveryOrder[];
   hydrate: () => void;
   createOrder: (details: OrderDetails) => DeliveryOrder;
+  cancelOrder: (id: string) => void;
 };
 
 export function createDeliveryOrdersStore() {
   return createStore<OrdersState>()((set, get) => ({
     orders: [],
+    cancelOrder: (id) => {
+      const orders = get().orders.map((order) =>
+        order.id === id && order.status === "created"
+          ? { ...order, status: "cancelled" as const }
+          : order,
+      );
+      localStorage.setItem(
+        "delivery-orders",
+        JSON.stringify({ version: 1, state: { orders } }),
+      );
+      set({ orders });
+    },
     hydrate: () => {
       try {
         const saved: unknown = JSON.parse(

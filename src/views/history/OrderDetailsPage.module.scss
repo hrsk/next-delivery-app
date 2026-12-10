@@ -1,0 +1,172 @@
+@use "@/shared/styles/typography";
+
+.page {
+  width: min(var(--content-width), calc(100% - 48px));
+  margin-inline: auto;
+  padding-block: 64px;
+}
+
+.content {
+  margin-top: 48px;
+
+  h1 {
+    margin: 0;
+    overflow-wrap: anywhere;
+
+    @include typography.title-md;
+  }
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.back {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 32px;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.details dt {
+  margin: 0 0 4px;
+  color: var(--color-input);
+
+  @include typography.caption($weight: typography.$font-weight-regular);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+  gap: 20px 40px;
+  margin: 16px 0 24px;
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+
+    @include typography.body-md($weight: typography.$font-weight-regular);
+  }
+
+  > div:first-child dd {
+    @include typography.body-sm;
+  }
+}
+
+.cancel {
+  width: min(100%, 302px);
+}
+
+.dialog {
+  position: fixed;
+  width: min(544px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 92px 48px 24px;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  text-align: center;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 30%);
+  }
+
+  h2 {
+    margin: 40px 0 28px;
+
+    @include typography.title-md;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 28px;
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.question {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-size: 44px;
+  line-height: 1;
+}
+
+.dialogActions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.error {
+  @include typography.body-sm;
+}
+
+@media (width <= 768px) {
+  .page {
+    width: calc(100% - 32px);
+    padding-block: 24px;
+  }
+
+  .content {
+    margin-top: 32px;
+  }
+
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .details > div:nth-child(2) {
+    grid-row: 3;
+  }
+}
+
+@media (width <= 480px) {
+  .content h1,
+  .dialog h2 {
+    @include typography.title-sm-mobile;
+  }
+
+  .heading {
+    gap: 8px;
+  }
+
+  .dialog {
+    padding: 64px 24px 24px;
+  }
+
+  .dialog h2 {
+    margin-top: 24px;
+  }
+}

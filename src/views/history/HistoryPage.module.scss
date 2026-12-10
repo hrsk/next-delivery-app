@@ -24,7 +24,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr) 240px auto;
+  grid-template-columns: 160px minmax(0, 1fr) 240px auto;
   align-items: center;
   gap: 16px;
   min-height: 82px;
@@ -57,20 +57,11 @@
   border-radius: var(--radius-pill);
 
   @include typography.caption($weight: 700);
-
-  span {
-    display: grid;
-    place-items: center;
-    width: 14px;
-    height: 14px;
-    border: 1.5px solid currentcolor;
-    border-radius: 50%;
-    font-size: 12px;
-    line-height: 1;
-  }
 }
 
-.created {
+.created,
+.awaitingCourier,
+.delivering {
   background: #fef08a;
 }
 
@@ -104,7 +95,7 @@
 
 @media (width <= 1024px) {
   .row {
-    grid-template-columns: 120px minmax(0, 1fr) auto;
+    grid-template-columns: 160px minmax(0, 1fr) auto;
   }
 
   .number {
