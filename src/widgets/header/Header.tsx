@@ -7,7 +7,7 @@ type HeaderProps = {
   isAuthenticated?: boolean;
 };
 
-export function Header({ isAuthenticated = true }: HeaderProps) {
+export function Header({ isAuthenticated = false }: HeaderProps) {
   return (
     <header className={styles.header}>
       <Link href="/" className={styles.logo} aria-label="Delivery — главная">
@@ -67,7 +67,9 @@ export function Header({ isAuthenticated = true }: HeaderProps) {
             <span>Выйти</span>
           </Button>
         ) : (
-          <Button size="regular">Войти</Button>
+          <Button as="link" href="/auth" size="regular">
+            Войти
+          </Button>
         )}
       </div>
     </header>
