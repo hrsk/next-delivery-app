@@ -1,0 +1,27 @@
+.page {
+  width: min(var(--content-width), calc(100% - 48px));
+  margin-inline: auto;
+  padding-block: 64px;
+}
+
+.content {
+  margin-top: 48px;
+
+  h1 {
+    margin: 0 0 24px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+  }
+}
+
+@media (width <= 600px) {
+  .page {
+    width: calc(100% - 32px);
+    padding-block: 24px;
+  }
+
+  .content {
+    margin-top: 32px;
+  }
+}
