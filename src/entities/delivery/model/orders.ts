@@ -16,6 +16,8 @@ export const orderDetailsSchema = z.object({
 });
 const orderSchema = orderDetailsSchema.extend({
   id: z.string().uuid(),
+  // Older browser-only orders have no corresponding delivery on the server.
+  serverId: z.string().trim().min(1).optional(),
   number: z.string().regex(/^\d+$/),
   createdAt: z.string().datetime(),
   status: z.enum([
@@ -33,7 +35,7 @@ export type DeliveryOrder = z.infer<typeof orderSchema>;
 type OrdersState = {
   orders: DeliveryOrder[];
   hydrate: () => void;
-  createOrder: (details: OrderDetails) => DeliveryOrder;
+  createOrder: (details: OrderDetails, serverId?: string) => DeliveryOrder;
   cancelOrder: (id: string) => void;
 };
 
@@ -46,11 +48,12 @@ export function createDeliveryOrdersStore() {
           ? { ...order, status: "cancelled" as const }
           : order,
       );
+      // The server already confirmed cancellation even if persistence fails.
+      set({ orders });
       localStorage.setItem(
         "delivery-orders",
         JSON.stringify({ version: 1, state: { orders } }),
       );
-      set({ orders });
     },
     hydrate: () => {
       try {
@@ -68,7 +71,7 @@ export function createDeliveryOrdersStore() {
         // Missing or malformed local history starts empty.
       }
     },
-    createOrder: (details) => {
+    createOrder: (details, serverId) => {
       const values = orderDetailsSchema.parse(details);
       const nextNumber = Math.max(
         Date.now(),
@@ -80,6 +83,7 @@ export function createDeliveryOrdersStore() {
       const order: DeliveryOrder = {
         ...values,
         id: crypto.randomUUID(),
+        serverId: orderSchema.shape.serverId.parse(serverId),
         number: String(nextNumber),
         createdAt: new Date().toISOString(),
         status: "created",

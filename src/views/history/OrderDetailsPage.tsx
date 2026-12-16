@@ -3,9 +3,11 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import {
+  AuthorizationRequiredError,
   DeliveryStatus,
   formatAddress,
   useDeliveryOrders,
+  useOrderCancellation,
 } from "@/entities/delivery";
 import { Button } from "@/shared/ui/button";
 import { Header } from "@/widgets/header";
@@ -17,13 +19,31 @@ export function OrderDetailsPage({ orderId }: { orderId: string }) {
   const keepOrderButton = useRef<HTMLButtonElement>(null);
   const [error, setError] = useState("");
   const order = orders.find(({ id }) => id === orderId);
+  const { mutateAsync, isPending } = useOrderCancellation();
+  const submitting = useRef(false);
 
-  function confirmCancellation() {
+  async function confirmCancellation() {
+    if (!order || order.status !== "created" || submitting.current) return;
+    submitting.current = true;
+    setError("");
     try {
-      cancelOrder(orderId);
+      await mutateAsync({ orderId: order.serverId ?? order.id });
+      try {
+        cancelOrder(orderId);
+      } catch {
+        setError(
+          "Заказ отменён на сервере, но история в браузере не сохранена.",
+        );
+      }
       dialog.current?.close();
-    } catch {
-      setError("Не удалось сохранить отмену заказа. Попробуйте ещё раз.");
+    } catch (error) {
+      setError(
+        error instanceof AuthorizationRequiredError
+          ? "Для отмены заказа необходимо войти в аккаунт."
+          : "Не удалось отменить заказ. Попробуйте ещё раз.",
+      );
+    } finally {
+      submitting.current = false;
     }
   }
 
@@ -104,14 +124,23 @@ export function OrderDetailsPage({ orderId }: { orderId: string }) {
                   Отменить заказ
                 </Button>
               )}
+              {order.status === "cancelled" && error && (
+                <p role="alert" className={styles.error}>
+                  {error}
+                </p>
+              )}
               <dialog
                 ref={dialog}
+                onCancel={(event) => {
+                  if (isPending) event.preventDefault();
+                }}
                 className={styles.dialog}
                 aria-labelledby="cancel-order-title"
               >
                 <button
                   type="button"
                   className={styles.close}
+                  disabled={isPending}
                   aria-label="Закрыть окно"
                   onClick={() => dialog.current?.close()}
                 >
@@ -140,12 +169,14 @@ export function OrderDetailsPage({ orderId }: { orderId: string }) {
                   <Button
                     variant="secondary"
                     fullWidth
+                    disabled={isPending}
                     onClick={confirmCancellation}
                   >
-                    Отменить
+                    {isPending ? "Отменяем…" : "Отменить"}
                   </Button>
                   <Button
                     fullWidth
+                    disabled={isPending}
                     ref={keepOrderButton}
                     onClick={() => dialog.current?.close()}
                   >

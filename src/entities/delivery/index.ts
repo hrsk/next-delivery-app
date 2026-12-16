@@ -32,3 +32,5 @@ export { orderDetailsSchema } from "./model/orders";
 export type { OrderDetails, DeliveryOrder } from "./model/orders";
 export { DeliveryStatus } from "./ui/delivery-status/DeliveryStatus";
 export { DeliveryStatusIcon } from "./ui/delivery-status/DeliveryStatusIcon";
+export { AuthorizationRequiredError } from "./api/order-cancellation";
+export { useOrderCancellation } from "./model/use-order-cancellation";
