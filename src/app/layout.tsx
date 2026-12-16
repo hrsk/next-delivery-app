@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 import { DeliveryDraftProvider } from "@/entities/delivery";
+import { Providers } from "./providers";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -18,7 +19,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ru" className={nunito.variable}>
       <body>
-        <DeliveryDraftProvider>{children}</DeliveryDraftProvider>
+        <Providers>
+          <DeliveryDraftProvider>{children}</DeliveryDraftProvider>
+        </Providers>
       </body>
     </html>
   );
